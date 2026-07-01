@@ -337,10 +337,40 @@ result, not a crash.
 
 ## Radio grounding (`src/radio/grounding.ts`)
 
-### `NUMBER_TOLERANCE = 0.5`
-How close a number spoken in the radio call must be to a value in the computed
-findings to count as grounded. **Derivation:** the findings are already rounded
-to presentation precision, so the only slack needed is float noise; 0.5 absorbs
-that while still rejecting a genuinely different figure (e.g. 180 vs 177 km/h).
-**Breaks if moved:** widening it lets wrong numbers pass as "close enough", which
-defeats the whole point of the grounding validator.
+### `NUMBER_TOLERANCE = 1e-9`
+A number spoken in the radio call must match a findings value **exactly** to be
+grounded (1e-9 absorbs only float representation). **Derivation:** the findings
+are pre-rounded to presentation precision and the LLM is handed exactly those
+values, so there is no legitimate rounding slack. A wider tolerance is actively
+harmful: with small allowed integers present (lap fields 2/3, a corner ordinal),
+a 0.5 tolerance would falsely ground "3.4 tenths" (|3.4 − 3| ≤ 0.5) — a fabricated
+figure passing as real (regression-tested). **Breaks if moved:** widening it
+re-opens exactly that hole.
+
+### Spelled-out numbers are rejected
+Numbers written as words ("four tenths at turn five") contain no digits and no
+`T`-token, so they bypass the numeric/corner regexes and would otherwise validate
+as grounded — the system prompt asking for digits is a request, the validator is
+the guarantee. So a conservative word-number blacklist (`one`..`ninety`,
+`hundred`, `half`, `couple`, singular `tenth`) rejects to the template fallback on
+any match. A false rejection is free because the template is always correct; the
+unit "tenths" (plural) is deliberately not matched.
+
+### Known limitation — grounding checks existence, not units
+The validator confirms every number **exists** in the findings, not that it is
+used in the right **unit**: an LLM output of "177 metres" would pass because 177
+is a findings value (a speed). Catching unit misuse needs NLP (associating each
+number with the quantity it modifies) and is deliberately out of scope. The
+mitigations are the tightly-constrained system prompt (which tells the model
+exactly what each figure is) and the fact that the template — never the LLM — is
+the default and the fallback, so a mis-unit only ever survives on the opt-in LLM
+path.
+
+### Polish model — `claude-haiku-4-5`, `temperature: 0`, 10 s timeout
+The optional LLM rephrase runs on **claude-haiku-4-5** (`src/radio/llm.ts`).
+Rephrasing a validated findings JSON into one sentence is trivial, and we want
+`temperature: 0` for determinism — which the Opus 4.7/4.8 / Sonnet 5 / Fable 5
+family rejects with a 400 (sampling params removed). Correctness is
+model-independent regardless (the grounding validator gates every output), so a
+small deterministic model is the right fit. A 10 s request timeout keeps a stuck
+API call from hanging an endpoint; on timeout or any error the template is used.

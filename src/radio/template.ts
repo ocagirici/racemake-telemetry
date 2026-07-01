@@ -24,8 +24,14 @@ export function renderTemplate(f: RadioFindings): string {
   // over the metric brake-point delta (which is null when best never braked).
   if (c.brakeAppliedWorst && !c.brakeAppliedBest && c.brakePointWorstM !== null) {
     parts.push(`You're on the brakes at ${c.brakePointWorstM} metres where your best lap stays off them.`);
-  } else if (c.brakePointDeltaM !== null && c.brakePointDeltaM > 0 && c.brakePointWorstM !== null) {
-    parts.push(`You're braking ${c.brakePointDeltaM} metres earlier, at ${c.brakePointWorstM} metres.`);
+  } else if (c.brakePointDeltaM !== null && c.brakePointWorstM !== null) {
+    // Contract (compare.ts/findings.ts): brakePointDeltaM > 0 means worst brakes
+    // LATER (deeper), < 0 means EARLIER (the classic time-loss case).
+    if (c.brakePointDeltaM > 0) {
+      parts.push(`You're braking ${c.brakePointDeltaM} metres later, at ${c.brakePointWorstM} metres.`);
+    } else if (c.brakePointDeltaM < 0) {
+      parts.push(`You're braking ${Math.abs(c.brakePointDeltaM)} metres earlier, at ${c.brakePointWorstM} metres.`);
+    }
   }
   if (c.throttleReapplyDeltaM !== null && c.throttleReapplyDeltaM > 0) {
     parts.push(`And back to power ${c.throttleReapplyDeltaM} metres later on exit.`);
