@@ -129,6 +129,8 @@ export function lossResponse(a: StintAnalysis) {
     cornerDiagnostics: l.cornerDiagnostics.map((d) => ({
       cornerId: d.cornerId,
       deltaMs: Math.round(d.deltaMs),
+      brakeAppliedBest: d.brakeAppliedBest,
+      brakeAppliedWorst: d.brakeAppliedWorst,
       brakePointBestM: rMOrNull(d.brakePointBestM),
       brakePointWorstM: rMOrNull(d.brakePointWorstM),
       brakePointDeltaM: rMOrNull(d.brakePointDeltaM),
@@ -138,8 +140,10 @@ export function lossResponse(a: StintAnalysis) {
       throttleReapplyBestM: rMOrNull(d.throttleReapplyBestM),
       throttleReapplyWorstM: rMOrNull(d.throttleReapplyWorstM),
       throttleReapplyDeltaM: rMOrNull(d.throttleReapplyDeltaM),
-      steeringVarianceBest: r2(d.steeringVarianceBest),
-      steeringVarianceWorst: r2(d.steeringVarianceWorst),
+      steeringWobbleBest: r2(d.steeringWobbleBest),
+      steeringWobbleWorst: r2(d.steeringWobbleWorst),
+      steeringLineOffsetBest: r2(d.steeringLineOffsetBest),
+      steeringLineOffsetWorst: r2(d.steeringLineOffsetWorst),
       tyreStateWorstC: {
         fl: r1(d.tyreStateWorstC.fl),
         fr: r1(d.tyreStateWorstC.fr),

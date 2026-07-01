@@ -28,9 +28,9 @@ console.log("\nworst-lap corner diagnostics vs best:");
 for (const d of loss.cornerDiagnostics) {
   console.log(
     `${d.cornerId}: delta ${(d.deltaMs >= 0 ? "+" : "") + d.deltaMs.toFixed(0)}ms  ` +
-      `brake@ best ${fmtM(d.brakePointBestM)} worst ${fmtM(d.brakePointWorstM)} (${fmtM(d.brakePointDeltaM, true)})  ` +
+      `brake best ${d.brakeAppliedBest ? fmtM(d.brakePointBestM) : "none"} worst ${d.brakeAppliedWorst ? fmtM(d.brakePointWorstM) : "none"}  ` +
       `apexSpd best ${d.minApexSpeedBest.toFixed(0)} worst ${d.minApexSpeedWorst.toFixed(0)} (${d.apexSpeedDelta.toFixed(0)})  ` +
-      `steerVar b/w ${d.steeringVarianceBest.toFixed(1)}/${d.steeringVarianceWorst.toFixed(1)}  ` +
+      `wobble b/w ${d.steeringWobbleBest.toFixed(1)}/${d.steeringWobbleWorst.toFixed(1)} offset ${d.steeringLineOffsetWorst.toFixed(1)}  ` +
       `conf ${d.confidence}`,
   );
 }

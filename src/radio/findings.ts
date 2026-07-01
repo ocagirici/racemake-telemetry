@@ -23,6 +23,8 @@ export interface FocusCorner {
   readonly apexSpeedWorst: number; // km/h, integer
   readonly apexSpeedBest: number; // km/h, integer
   readonly apexSpeedDeltaKmh: number; // |worst-best|, integer
+  readonly brakeAppliedBest: boolean;
+  readonly brakeAppliedWorst: boolean;
   readonly brakePointWorstM: number | null; // metres, rounded to 5
   readonly brakePointDeltaM: number | null; // signed metres, rounded to 5 (+ = later)
   readonly throttleReapplyDeltaM: number | null; // signed metres, rounded to 5 (+ = later)
@@ -48,6 +50,8 @@ export function buildFindings(loss: LossAnalysis, detection: CornerDetection): R
       apexSpeedWorst: roundInt(diag.minApexSpeedWorst),
       apexSpeedBest: roundInt(diag.minApexSpeedBest),
       apexSpeedDeltaKmh: roundInt(Math.abs(diag.apexSpeedDelta)),
+      brakeAppliedBest: diag.brakeAppliedBest,
+      brakeAppliedWorst: diag.brakeAppliedWorst,
       brakePointWorstM: diag.brakePointWorstM === null ? null : round5(diag.brakePointWorstM),
       brakePointDeltaM: diag.brakePointDeltaM === null ? null : round5(diag.brakePointDeltaM),
       throttleReapplyDeltaM:

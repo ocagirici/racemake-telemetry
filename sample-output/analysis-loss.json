@@ -15,9 +15,9 @@
     {
       "id": "S0",
       "kind": "straight",
-      "entryM": 2,
+      "entryM": 3800,
       "exitM": 174,
-      "deltaMs": 1,
+      "deltaMs": 4,
       "confidence": "high"
     },
     {
@@ -123,20 +123,14 @@
       "exitM": 3796,
       "deltaMs": 17,
       "confidence": "high"
-    },
-    {
-      "id": "S7",
-      "kind": "straight",
-      "entryM": 3800,
-      "exitM": 4190,
-      "deltaMs": 3,
-      "confidence": "high"
     }
   ],
   "cornerDiagnostics": [
     {
       "cornerId": "T1",
       "deltaMs": 16,
+      "brakeAppliedBest": true,
+      "brakeAppliedWorst": true,
       "brakePointBestM": 140,
       "brakePointWorstM": 140,
       "brakePointDeltaM": 0,
@@ -146,8 +140,10 @@
       "throttleReapplyBestM": 405,
       "throttleReapplyWorstM": 405,
       "throttleReapplyDeltaM": 0,
-      "steeringVarianceBest": 0.04,
-      "steeringVarianceWorst": 0.03,
+      "steeringWobbleBest": 0.04,
+      "steeringWobbleWorst": 0.03,
+      "steeringLineOffsetBest": 0,
+      "steeringLineOffsetWorst": -0.04,
       "tyreStateWorstC": {
         "fl": 113,
         "fr": 108.5,
@@ -159,6 +155,8 @@
     {
       "cornerId": "T2",
       "deltaMs": 440,
+      "brakeAppliedBest": false,
+      "brakeAppliedWorst": true,
       "brakePointBestM": null,
       "brakePointWorstM": 723,
       "brakePointDeltaM": null,
@@ -168,8 +166,10 @@
       "throttleReapplyBestM": 862,
       "throttleReapplyWorstM": null,
       "throttleReapplyDeltaM": null,
-      "steeringVarianceBest": 0.02,
-      "steeringVarianceWorst": 42.96,
+      "steeringWobbleBest": 0.02,
+      "steeringWobbleWorst": 42.96,
+      "steeringLineOffsetBest": -0.1,
+      "steeringLineOffsetWorst": 7.31,
       "tyreStateWorstC": {
         "fl": 116.9,
         "fr": 111.8,
@@ -181,6 +181,8 @@
     {
       "cornerId": "T3",
       "deltaMs": 25,
+      "brakeAppliedBest": true,
+      "brakeAppliedWorst": true,
       "brakePointBestM": 1159,
       "brakePointWorstM": 1159,
       "brakePointDeltaM": 0,
@@ -190,8 +192,10 @@
       "throttleReapplyBestM": 1499,
       "throttleReapplyWorstM": 1499,
       "throttleReapplyDeltaM": 0,
-      "steeringVarianceBest": 0.03,
-      "steeringVarianceWorst": 0.03,
+      "steeringWobbleBest": 0.03,
+      "steeringWobbleWorst": 0.03,
+      "steeringLineOffsetBest": -0.02,
+      "steeringLineOffsetWorst": 0.02,
       "tyreStateWorstC": {
         "fl": 113.9,
         "fr": 110.3,
@@ -203,6 +207,8 @@
     {
       "cornerId": "T4",
       "deltaMs": 11,
+      "brakeAppliedBest": true,
+      "brakeAppliedWorst": true,
       "brakePointBestM": 1775,
       "brakePointWorstM": 1780,
       "brakePointDeltaM": 4,
@@ -212,8 +218,10 @@
       "throttleReapplyBestM": 2010,
       "throttleReapplyWorstM": 2010,
       "throttleReapplyDeltaM": 0,
-      "steeringVarianceBest": 0.03,
-      "steeringVarianceWorst": 0.03,
+      "steeringWobbleBest": 0.03,
+      "steeringWobbleWorst": 0.03,
+      "steeringLineOffsetBest": -0.03,
+      "steeringLineOffsetWorst": 0.03,
       "tyreStateWorstC": {
         "fl": 113,
         "fr": 108.7,
@@ -225,6 +233,8 @@
     {
       "cornerId": "T5",
       "deltaMs": 9,
+      "brakeAppliedBest": true,
+      "brakeAppliedWorst": true,
       "brakePointBestM": 2404,
       "brakePointWorstM": 2404,
       "brakePointDeltaM": 0,
@@ -234,8 +244,10 @@
       "throttleReapplyBestM": 2517,
       "throttleReapplyWorstM": 2517,
       "throttleReapplyDeltaM": 0,
-      "steeringVarianceBest": 0.04,
-      "steeringVarianceWorst": 0.03,
+      "steeringWobbleBest": 0.04,
+      "steeringWobbleWorst": 0.03,
+      "steeringLineOffsetBest": 0,
+      "steeringLineOffsetWorst": 0.02,
       "tyreStateWorstC": {
         "fl": 113.4,
         "fr": 109.1,
@@ -247,6 +259,8 @@
     {
       "cornerId": "T6",
       "deltaMs": 10,
+      "brakeAppliedBest": true,
+      "brakeAppliedWorst": true,
       "brakePointBestM": 2920,
       "brakePointWorstM": 2920,
       "brakePointDeltaM": 0,
@@ -256,8 +270,10 @@
       "throttleReapplyBestM": 3201,
       "throttleReapplyWorstM": 3201,
       "throttleReapplyDeltaM": 0,
-      "steeringVarianceBest": 0.05,
-      "steeringVarianceWorst": 0.03,
+      "steeringWobbleBest": 0.05,
+      "steeringWobbleWorst": 0.03,
+      "steeringLineOffsetBest": -0.05,
+      "steeringLineOffsetWorst": -0.01,
       "tyreStateWorstC": {
         "fl": 115.2,
         "fr": 110.9,
@@ -269,6 +285,8 @@
     {
       "cornerId": "T7",
       "deltaMs": 17,
+      "brakeAppliedBest": true,
+      "brakeAppliedWorst": true,
       "brakePointBestM": 3507,
       "brakePointWorstM": 3511,
       "brakePointDeltaM": 4,
@@ -278,8 +296,10 @@
       "throttleReapplyBestM": 3754,
       "throttleReapplyWorstM": 3754,
       "throttleReapplyDeltaM": 0,
-      "steeringVarianceBest": 0.03,
-      "steeringVarianceWorst": 0.03,
+      "steeringWobbleBest": 0.03,
+      "steeringWobbleWorst": 0.03,
+      "steeringLineOffsetBest": -0.01,
+      "steeringLineOffsetWorst": 0.03,
       "tyreStateWorstC": {
         "fl": 114.7,
         "fr": 110.1,

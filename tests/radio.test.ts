@@ -15,6 +15,8 @@ const findings: RadioFindings = {
     apexSpeedWorst: 177,
     apexSpeedBest: 214,
     apexSpeedDeltaKmh: 37,
+    brakeAppliedBest: false,
+    brakeAppliedWorst: true,
     brakePointWorstM: 725,
     brakePointDeltaM: 10,
     throttleReapplyDeltaM: 15,

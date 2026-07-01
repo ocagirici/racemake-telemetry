@@ -20,7 +20,11 @@ export function renderTemplate(f: RadioFindings): string {
     `You're ${c.apexSpeedDeltaKmh} k-p-h slower at the apex there — ` +
       `${c.apexSpeedWorst} against ${c.apexSpeedBest} on your best lap.`,
   );
-  if (c.brakePointDeltaM !== null && c.brakePointDeltaM > 0 && c.brakePointWorstM !== null) {
+  // The headline case: worst braked where best stayed off the brakes. Prefer it
+  // over the metric brake-point delta (which is null when best never braked).
+  if (c.brakeAppliedWorst && !c.brakeAppliedBest && c.brakePointWorstM !== null) {
+    parts.push(`You're on the brakes at ${c.brakePointWorstM} metres where your best lap stays off them.`);
+  } else if (c.brakePointDeltaM !== null && c.brakePointDeltaM > 0 && c.brakePointWorstM !== null) {
     parts.push(`You're braking ${c.brakePointDeltaM} metres earlier, at ${c.brakePointWorstM} metres.`);
   }
   if (c.throttleReapplyDeltaM !== null && c.throttleReapplyDeltaM > 0) {

@@ -274,12 +274,15 @@ A lap is "braking" once brake exceeds this (brief-specified). **Derivation:**
 above pedal-rest/sensor noise, well below a real application. **Breaks if
 moved:** higher misses a light brush of the brakes; lower triggers on noise.
 
-### `BRAKE_LOOKBACK_BINS = 25`
-How far before the apex we search for the brake-application point (~105 m).
-**Derivation:** a braking zone starts within ~100 m of a corner; 25 bins covers
-the approach without reaching back into the previous corner (straights here are
-longer than that). **Breaks if moved:** larger can pick up braking for the
-previous corner; smaller can miss an early brake point.
+**Brake-application point — backward walk, no fixed lookback.** From the apex we
+walk backward through the contiguous run of `brk > BRAKE_ON_THRESHOLD` to its
+start, bounded by the previous corner's exit. This finds the true application
+point even when braking starts earlier than any fixed window would, and it
+removes a constant (`BRAKE_LOOKBACK_BINS`) that would otherwise need defending.
+Whether each lap braked at all is reported as `brakeApplied{Best,Worst}` booleans
+so the headline case on this stint — **worst braked into T2 where best stayed off
+the brakes entirely** — is a first-class finding rather than a `null` metric
+delta (the radio generator prefers it when it occurs).
 
 ### `APEX_ZONE_BINS = 8`
 "Minimum apex speed" is taken over apex ± 8 bins (~34 m) — the slowest part of
@@ -291,10 +294,44 @@ minimum if the apex bin is slightly off.
 `THROTTLE_REAPPLIED = 0.8` here matches the corner-exit definition (same
 reasoning).
 
-The per-span delta attribution is anchored so the pieces sum to the lap-time
-delta exactly: the pos grid stops at the last bin centre (~pos 0.9995), a sliver
-short of the s/f line where lap time is actually measured, so the final span's
-endpoint uses the true lap-time delta and absorbs that sliver.
+**Attribution frame + reconciliation.** Detection can emit a corner that
+straddles the s/f line (`entryBin > exitBin`), so tiling and attribution run in
+the **same rotated frame** detection uses (index 0 on a straight — see
+`CornerDetection.rotation`), where every corner is a contiguous `[entry..exit]`
+run; bins/positions are mapped back mod N for reporting (a straight crossing the
+s/f line then reports `entryPos > exitPos`, correctly). The cumulative delta is
+**re-based to the rotation anchor** (each lap's time re-expressed as "time since
+passing the anchor", a clean 0..lapTime ramp) rather than merely re-indexed:
+each lap's `t` is cumulative time from its own s/f crossing, so D = worst − best
+has a step at the s/f line, and only re-basing moves that step onto the anchor
+straight (= a tiling boundary) so the s/f-crossing span reconciles instead of
+reporting garbage. For any span not containing the s/f line this is identical to
+the naive original-frame delta. The pieces telescope to the lap-time delta
+exactly; the final span absorbs the sliver between the last bin centre
+(~pos 0.9995) and the anchor (both on the same straight). A unit test pushes a
+wrapped corner through and asserts the tiling covers all N bins exactly once and
+reconciles.
+
+**Gap confidence — per-lap intervals, not global points.** A finding is marked
+low-confidence only when a recording gap **belonging to the best or worst lap**
+(not some other lap) overlaps its span, and a gap is treated as an **interval**
+`[startPos, endPos]` (the 2.67 s gap spans ~0.044 of track length), so overlap —
+not point containment — is the test. On this stint the compared laps (2 and 3)
+have no gaps — the only gap is in lap 1 — so **every attribution and diagnostic
+is `high` confidence**, now for the correct reason (verified in
+`sample-output/analysis-loss.json`).
+
+**Steering vs the median line — wobble and offset are separate.** The variance of
+a lap's steering residual about *its own mean* measures **wobble** (an untidy,
+noisy line); it reads ~0 for a line that is consistently wider or tighter than the
+median. So we also report the **mean residual** (`steeringLineOffset`) —
+**line choice**. On this stint the worst lap at T2 shows both: wobble 43 and a
++7.3° offset (a wider, messier line through the corner).
+
+**Degenerate single-lap case.** `best`/`worst` come from reducing the clean laps;
+with only one clean lap `best === worst`, `totalDeltaMs = 0`, every delta is 0,
+and `biggestLossCornerId` stays `null` (nothing was lost) — a valid trivial
+result, not a crash.
 
 ---
 

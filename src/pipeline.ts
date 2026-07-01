@@ -37,8 +37,17 @@ export async function analyzeStint(raw: RawStint): Promise<StintAnalysis> {
   const segmentation = segmentLaps(repaired.frames);
   const track = buildTrackModel(repaired.frames, segmentation.segments, segmentation.cleanLapIndices);
   const corners = detectCorners(track);
-  const gapPositions = repaired.gaps.map((g) => g.atPos);
-  const loss = compareLaps(track, corners, gapPositions);
+  // Map each recording gap to the lap (segment) it fell in and its pos interval,
+  // so lap comparison can lower confidence only for gaps in the compared laps.
+  const gapIntervals = repaired.gaps.map((g) => {
+    const seg = segmentation.segments.find((s) => g.beforeIndex >= s.startIndex && g.beforeIndex <= s.endIndex);
+    return {
+      segmentIndex: seg ? seg.index : -1,
+      startPos: repaired.frames[g.beforeIndex]!.pos,
+      endPos: repaired.frames[g.afterIndex]!.pos,
+    };
+  });
+  const loss = compareLaps(track, corners, gapIntervals);
   const radio = await radioCall(loss, corners);
   return { raw, decoded, repaired, segmentation, track, corners, loss, radio };
 }

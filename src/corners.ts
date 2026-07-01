@@ -124,6 +124,13 @@ export interface CornerDetection {
   readonly medianSteering: readonly number[];
   readonly medianThrottle: readonly number[];
   readonly medianLatProxy: readonly number[];
+  /**
+   * Bin offset used to rotate the circular profile so index 0 sits on a straight
+   * (rotated bin i corresponds to original bin (i + rotation) mod N). Exposed so
+   * downstream (compareLaps) can tile/attribute in the SAME linear frame, where
+   * every corner — including one over the start/finish line — is contiguous.
+   */
+  readonly rotation: number;
 }
 
 interface Span {
@@ -318,5 +325,6 @@ export function detectCorners(model: TrackModel): CornerDetection {
     medianSteering,
     medianThrottle,
     medianLatProxy,
+    rotation: rot,
   };
 }
