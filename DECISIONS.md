@@ -162,20 +162,27 @@ Track length itself is not a constant — it is the **median of
 ## Corner detection (`src/corners.ts`)
 
 ### `CORNER_ENTER_DEG = 8`
-A bin whose median |steering| exceeds this is unambiguously in a corner.
-**Derivation:** the median-|steering| profile is sharply bimodal — straights
-cluster at ≤ 0.30° (p50) and corners peak in the tens of degrees (up to 118°).
-The detected corner **count is invariant (7) for any enter threshold in [3, 8]°**
-(measured), so 8 sits at the safe top of that empty gap. **Breaks if moved:**
-past the smallest corner's peak it drops that corner; toward 1° it lets
-straight-line jitter register as corners.
+A bin whose median |steering| exceeds this is unambiguously in a corner's core.
+**Derivation:** the detected corner count is **invariant (7) for any enter
+threshold in ≈ [1, 34]°** (swept on the real median profile). The **lower bound
+is the straight-noise ceiling** (straights sit at ≤ ~1°, profile p50 = 0.30°) and
+the **upper bound is the smallest corner's peak** — T2 tops out at 34.3°, so at
+35° the count drops to 6. 8° is simply a point comfortably inside that band.
+Note this is **not an "empty gap"**: ~44 profile bins fall between 3 and 8°; the
+count is invariant there because those bins lie on the entry/exit *ramps* of
+corners already detected via their cores, not because the region is empty. The
+invariance is turned into a test (`tests/corners.test.ts` sweeps enter over the
+band on a synthetic profile). **Breaks if moved:** past 34.3° it drops T2; toward
+1° it lets straight-line jitter register as corners.
 
 ### `CORNER_EXIT_DEG = 2`
 The corner's angular-extent boundary (hysteresis low): entry is where the median
 steering ramps past this before the apex, exit where it releases below it after.
-**Derivation:** straights sit at ≤ ~1°, so 2° is clear of straight noise yet low
-enough to capture turn-in and unwind. **Breaks if moved:** below ~0.5° it absorbs
-straight jitter into the corner extent; above ~5° it clips entry/exit ramps.
+**Derivation:** the corner count is invariant across the whole **[0.5, 5]°** sweep
+(measured); straights sit at ≤ ~1°, so 2° is clear of straight noise yet low
+enough to capture turn-in and unwind. Also swept as a test. **Breaks if moved:**
+below ~0.5° it absorbs straight jitter into the corner extent; above ~5° it clips
+entry/exit ramps (extent, not count).
 
 ### `THROTTLE_REAPPLIED = 0.8`
 Exit additionally requires throttle genuinely back on power. **Derivation:**
@@ -184,11 +191,30 @@ throttle is effectively bimodal (coast/brake near 0, on-power near 1); 0.8 means
 declares exit while the driver is still feathering; higher pushes exit past the
 true corner end.
 
+### `EXIT_THROTTLE_MAX_BINS = 40`
+Cap on how far past the steering-release point the exit search waits for throttle
+to come back on power. **Derivation:** without a cap, a stint where median
+throttle never reaches 0.8 after a corner (wet, or fuel-save lift-and-coast)
+would walk the exit silently to the end of the array — a wrong answer, not just
+undefined. On *this* stint throttle returns to power within **0 bins** of steering
+release on every one of the 7 corners, so "a multiple of the observed
+release-to-power distance" degenerates to 0; the cap is therefore sized by
+geometry instead — 40 bins ≈ 168 m is far longer than any plausible lift-and-coast
+throttle return (tens of metres) yet well under the ~340 m straights, so a runaway
+search is caught long before it swallows the next straight. Beyond the cap the
+corner exits on steering release alone and is flagged `exitLowConfidence: true`
+(tested with a synthetic profile whose throttle stays at 0.5). **Breaks if moved:**
+much smaller could truncate a genuinely long corner; much larger approaches the
+unbounded failure.
+
 ### `MERGE_GAP_BINS = 10`
 Corners separated by fewer than this many bins are merged into one complex.
-**Derivation:** 10 bins ≈ 42 m at 4.2 m/bin — shorter than the shortest real
-straight between two distinct corners on this track. **Breaks if moved:** larger
-merges genuinely separate corners; smaller splits one long corner into two.
+**Derivation:** corner count is invariant across the **[2, 40]** bin sweep
+(measured; it drops only at 59, where the two closest corners fuse). 10 bins
+≈ 42 m at 4.2 m/bin — shorter than the shortest real straight between two distinct
+corners on this track, well inside the invariant band. Swept as a test. **Breaks
+if moved:** larger (≳ the shortest straight) merges genuinely separate corners;
+smaller splits one long corner into two.
 
 ### `MIN_SEGMENT_BINS = 5`
 A corner must span ≥ 5 bins (~21 m). **Derivation:** anything shorter is a
@@ -204,6 +230,40 @@ between laps is a few bins; 5 tolerates it without matching a different corner.
 **Apex = pos of peak median |steering|** — geometric, explicitly NOT the speed
 minimum. Using min speed would define the corner by the driver's own line and
 then grade him against it; steering peak is a property of the track.
+
+**`exitBin` / `exitPos` definition.** Exit lands on the **first bin of the
+following straight** that is both off-steering (< `CORNER_EXIT_DEG`) and back on
+power (≥ `THROTTLE_REAPPLIED`) — i.e. one bin past the corner proper, the
+"corner's over, car is driving away" boundary rather than the last bin the driver
+is still turning. This is documented on the `Corner` interface so `exitPos` is
+unambiguous downstream.
+
+### `ROTATION_SMOOTH_BINS = 5` (track circularity)
+The pos grid is a **circle**, but the span detector works on a linear array: a
+corner sitting on the start/finish line would be split in two (entry extension
+stops at bin 0, exit extension at bin N−1). We therefore rotate the profile so
+index 0 sits at the **global minimum of a lightly-smoothed median |steering|** —
+guaranteed to be on a straight — run detection linearly, then map every bin index
+back mod N (corner length is taken from the contiguous *rotated* span so a
+wrapping corner still measures correctly). `ROTATION_SMOOTH_BINS = 5` is the
+moving-average half-window used only to keep a lucky single low bin inside a
+corner from being chosen as the anchor; any straight is a valid anchor, so the
+exact value barely matters. **Verification on this stint:** the s/f line is
+mid-straight — bins 0–2 read [0.35, 0.28, 0.27]° and bins 997–999 read
+[0.23, 0.17, 0.20]°, and the smoothed global minimum is bin 816 (pos 0.816,
+0.13°) — so no corner crosses bin 0 and the rotation is a **no-op here** (the
+corner table is byte-identical with and without it). It exists so detection
+generalises to a track whose s/f line lands inside a corner; a unit test builds a
+synthetic corner spanning the wrap and asserts it comes out as one corner with
+`entryBin > exitBin`.
+
+**On `medianLatProxy` (the v²·|steering| secondary signal).** It is computed and
+reported per corner as context, but is **not used in detection**. The median
+|steering| profile alone was sufficient — the clean laps' steering profiles
+repeat at r ≈ 0.995, which is what licenses treating their per-bin median as
+ground truth — so adding the lateral-acceleration proxy to the detection logic
+would have been complexity without a decision riding on it. It is surfaced only
+as a secondary/plausibility signal.
 
 ---
 

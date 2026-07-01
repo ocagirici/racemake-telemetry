@@ -54,6 +54,7 @@ function oneCorner(entry: number, apex: number, exit: number): CornerDetection {
     apexSteeringDeg: 30,
     peakLatProxy: 1,
     minMedianSpeed: 100,
+    exitLowConfidence: false,
   };
   return {
     corners: [corner],

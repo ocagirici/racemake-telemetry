@@ -106,6 +106,7 @@ export function cornersResponse(a: StintAnalysis) {
       apexSteeringDeg: r1(c.apexSteeringDeg),
       peakLateralProxy: r1(c.peakLatProxy),
       minMedianSpeedKmh: r1(c.minMedianSpeed),
+      exitLowConfidence: c.exitLowConfidence,
     })),
   };
 }

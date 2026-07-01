@@ -151,9 +151,11 @@ the result is cross-checked against the `lap` field and lap-time consistency
 
 ### Why corner detection is steering-median based and brake-independent
 A corner is a property of the **track**, not the driver, so it is detected on the
-median |steering| profile with a hysteresis threshold placed in the empty gap of
-that profile's bimodal distribution (straights ≤ 0.30°, corners in the tens of
-degrees; the 7-corner result is invariant for any enter threshold in 3–8°).
+median |steering| profile with a hysteresis threshold. The 7-corner result is
+invariant for any enter threshold in ≈ [1, 34]° — bounded below by the
+straight-noise ceiling (~1°) and above by the smallest corner's peak (T2, 34.3°);
+8° sits comfortably inside. Detection runs on the profile rotated so index 0 is on
+a straight, so a corner over the start/finish line stays one corner.
 **Brake is never used to find corners.** On this track T2 (~pos 0.19) is taken
 with 33° of steering and ~1% brake, and T5 (~pos 0.58) with ~21% brake — a
 brake-triggered detector would miss the first and misjudge the second. The
