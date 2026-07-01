@@ -1,0 +1,83 @@
+{
+  "recorder": {
+    "name": "racemake-agent",
+    "version": "0.1.2874"
+  },
+  "session_id": "7f3a9c1e-0b52-4d84-9a6e-2c1d5f8b41a0",
+  "schema": "racemake.telemetry.stint.v1",
+  "note": "raw frames as streamed by the native recorder",
+  "frames": {
+    "count": 7195,
+    "droppedDuplicates": 0,
+    "reordered": false,
+    "durationSeconds": 409.117,
+    "medianIntervalMs": 55,
+    "minIntervalMs": 25,
+    "maxIntervalMs": 2672,
+    "p99IntervalMs": 119
+  },
+  "tyreTemperatureNote": "Tyre temperatures are decoded from fixed-point deci-degrees (raw/10) at ingestion; all values reported in Celsius.",
+  "gaps": [
+    {
+      "beforeIndex": 1656,
+      "afterIndex": 1657,
+      "durationSeconds": 2.672,
+      "atPos": 0.501,
+      "fromTs": 92520,
+      "toTs": 95192
+    }
+  ],
+  "repairs": [
+    {
+      "index": 3523,
+      "ts": 199318,
+      "lap": 2,
+      "pos": 0.971,
+      "channel": "spd",
+      "rawValue": 4021.4,
+      "repairedValue": 255.754,
+      "detectors": [
+        "hampel",
+        "spd-vs-position"
+      ],
+      "reason": "spd 4021.4 -> 255.754 (isolated single-frame outlier, corroborated by spd-vs-position physics)"
+    },
+    {
+      "index": 3523,
+      "ts": 199318,
+      "lap": 2,
+      "pos": 0.971,
+      "channel": "rpm",
+      "rawValue": 64510,
+      "repairedValue": 8725.595,
+      "detectors": [
+        "hampel"
+      ],
+      "reason": "rpm 64510 -> 8725.595 (isolated single-frame outlier (Hampel))"
+    },
+    {
+      "index": 5731,
+      "ts": 323856,
+      "lap": 4,
+      "pos": 0.639,
+      "channel": "pos",
+      "rawValue": 0.6393,
+      "repairedValue": 0.66,
+      "detectors": [
+        "hampel"
+      ],
+      "reason": "pos 0.6393 -> 0.66 (isolated single-frame outlier (Hampel))"
+    }
+  ],
+  "trackLengthM": 4192,
+  "laps": {
+    "segmentsTotal": 6,
+    "cleanRacingLaps": 4,
+    "cleanLapFields": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

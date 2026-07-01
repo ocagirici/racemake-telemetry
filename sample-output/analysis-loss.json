@@ -1,0 +1,292 @@
+{
+  "best": {
+    "lapField": 2,
+    "segmentIndex": 2,
+    "lapTimeSeconds": 73.518
+  },
+  "worst": {
+    "lapField": 3,
+    "segmentIndex": 3,
+    "lapTimeSeconds": 74.069
+  },
+  "totalDeltaSeconds": 0.551,
+  "biggestLossCornerId": "T2",
+  "attributions": [
+    {
+      "id": "S0",
+      "kind": "straight",
+      "entryM": 2,
+      "exitM": 174,
+      "deltaMs": 1,
+      "confidence": "high"
+    },
+    {
+      "id": "T1",
+      "kind": "corner",
+      "entryM": 178,
+      "exitM": 455,
+      "deltaMs": 16,
+      "confidence": "high"
+    },
+    {
+      "id": "S1",
+      "kind": "straight",
+      "entryM": 459,
+      "exitM": 748,
+      "deltaMs": 8,
+      "confidence": "high"
+    },
+    {
+      "id": "T2",
+      "kind": "corner",
+      "entryM": 753,
+      "exitM": 966,
+      "deltaMs": 440,
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "kind": "straight",
+      "entryM": 971,
+      "exitM": 1205,
+      "deltaMs": 2,
+      "confidence": "high"
+    },
+    {
+      "id": "T3",
+      "kind": "corner",
+      "entryM": 1209,
+      "exitM": 1562,
+      "deltaMs": 25,
+      "confidence": "high"
+    },
+    {
+      "id": "S3",
+      "kind": "straight",
+      "entryM": 1566,
+      "exitM": 1809,
+      "deltaMs": 1,
+      "confidence": "high"
+    },
+    {
+      "id": "T4",
+      "kind": "corner",
+      "entryM": 1813,
+      "exitM": 2048,
+      "deltaMs": 11,
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "kind": "straight",
+      "entryM": 2052,
+      "exitM": 2413,
+      "deltaMs": 1,
+      "confidence": "high"
+    },
+    {
+      "id": "T5",
+      "kind": "corner",
+      "entryM": 2417,
+      "exitM": 2618,
+      "deltaMs": 9,
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "kind": "straight",
+      "entryM": 2622,
+      "exitM": 2958,
+      "deltaMs": 6,
+      "confidence": "high"
+    },
+    {
+      "id": "T6",
+      "kind": "corner",
+      "entryM": 2962,
+      "exitM": 3247,
+      "deltaMs": 10,
+      "confidence": "high"
+    },
+    {
+      "id": "S6",
+      "kind": "straight",
+      "entryM": 3251,
+      "exitM": 3540,
+      "deltaMs": 1,
+      "confidence": "high"
+    },
+    {
+      "id": "T7",
+      "kind": "corner",
+      "entryM": 3545,
+      "exitM": 3796,
+      "deltaMs": 17,
+      "confidence": "high"
+    },
+    {
+      "id": "S7",
+      "kind": "straight",
+      "entryM": 3800,
+      "exitM": 4190,
+      "deltaMs": 3,
+      "confidence": "high"
+    }
+  ],
+  "cornerDiagnostics": [
+    {
+      "cornerId": "T1",
+      "deltaMs": 16,
+      "brakePointBestM": 140,
+      "brakePointWorstM": 140,
+      "brakePointDeltaM": 0,
+      "minApexSpeedBestKmh": 118.1,
+      "minApexSpeedWorstKmh": 117.4,
+      "apexSpeedDeltaKmh": -0.7,
+      "throttleReapplyBestM": 405,
+      "throttleReapplyWorstM": 405,
+      "throttleReapplyDeltaM": 0,
+      "steeringVarianceBest": 0.04,
+      "steeringVarianceWorst": 0.03,
+      "tyreStateWorstC": {
+        "fl": 113,
+        "fr": 108.5,
+        "rl": 103.2,
+        "rr": 100.2
+      },
+      "confidence": "high"
+    },
+    {
+      "cornerId": "T2",
+      "deltaMs": 440,
+      "brakePointBestM": null,
+      "brakePointWorstM": 723,
+      "brakePointDeltaM": null,
+      "minApexSpeedBestKmh": 213.8,
+      "minApexSpeedWorstKmh": 177.3,
+      "apexSpeedDeltaKmh": -36.5,
+      "throttleReapplyBestM": 862,
+      "throttleReapplyWorstM": null,
+      "throttleReapplyDeltaM": null,
+      "steeringVarianceBest": 0.02,
+      "steeringVarianceWorst": 42.96,
+      "tyreStateWorstC": {
+        "fl": 116.9,
+        "fr": 111.8,
+        "rl": 102.5,
+        "rr": 99.3
+      },
+      "confidence": "high"
+    },
+    {
+      "cornerId": "T3",
+      "deltaMs": 25,
+      "brakePointBestM": 1159,
+      "brakePointWorstM": 1159,
+      "brakePointDeltaM": 0,
+      "minApexSpeedBestKmh": 84,
+      "minApexSpeedWorstKmh": 83.7,
+      "apexSpeedDeltaKmh": -0.4,
+      "throttleReapplyBestM": 1499,
+      "throttleReapplyWorstM": 1499,
+      "throttleReapplyDeltaM": 0,
+      "steeringVarianceBest": 0.03,
+      "steeringVarianceWorst": 0.03,
+      "tyreStateWorstC": {
+        "fl": 113.9,
+        "fr": 110.3,
+        "rl": 103.9,
+        "rr": 101.3
+      },
+      "confidence": "high"
+    },
+    {
+      "cornerId": "T4",
+      "deltaMs": 11,
+      "brakePointBestM": 1775,
+      "brakePointWorstM": 1780,
+      "brakePointDeltaM": 4,
+      "minApexSpeedBestKmh": 149.9,
+      "minApexSpeedWorstKmh": 149.5,
+      "apexSpeedDeltaKmh": -0.4,
+      "throttleReapplyBestM": 2010,
+      "throttleReapplyWorstM": 2010,
+      "throttleReapplyDeltaM": 0,
+      "steeringVarianceBest": 0.03,
+      "steeringVarianceWorst": 0.03,
+      "tyreStateWorstC": {
+        "fl": 113,
+        "fr": 108.7,
+        "rl": 103.5,
+        "rr": 100.1
+      },
+      "confidence": "high"
+    },
+    {
+      "cornerId": "T5",
+      "deltaMs": 9,
+      "brakePointBestM": 2404,
+      "brakePointWorstM": 2404,
+      "brakePointDeltaM": 0,
+      "minApexSpeedBestKmh": 188.1,
+      "minApexSpeedWorstKmh": 187.4,
+      "apexSpeedDeltaKmh": -0.7,
+      "throttleReapplyBestM": 2517,
+      "throttleReapplyWorstM": 2517,
+      "throttleReapplyDeltaM": 0,
+      "steeringVarianceBest": 0.04,
+      "steeringVarianceWorst": 0.03,
+      "tyreStateWorstC": {
+        "fl": 113.4,
+        "fr": 109.1,
+        "rl": 102.7,
+        "rr": 100.2
+      },
+      "confidence": "high"
+    },
+    {
+      "cornerId": "T6",
+      "deltaMs": 10,
+      "brakePointBestM": 2920,
+      "brakePointWorstM": 2920,
+      "brakePointDeltaM": 0,
+      "minApexSpeedBestKmh": 107.8,
+      "minApexSpeedWorstKmh": 107.5,
+      "apexSpeedDeltaKmh": -0.3,
+      "throttleReapplyBestM": 3201,
+      "throttleReapplyWorstM": 3201,
+      "throttleReapplyDeltaM": 0,
+      "steeringVarianceBest": 0.05,
+      "steeringVarianceWorst": 0.03,
+      "tyreStateWorstC": {
+        "fl": 115.2,
+        "fr": 110.9,
+        "rl": 104,
+        "rr": 100.8
+      },
+      "confidence": "high"
+    },
+    {
+      "cornerId": "T7",
+      "deltaMs": 17,
+      "brakePointBestM": 3507,
+      "brakePointWorstM": 3511,
+      "brakePointDeltaM": 4,
+      "minApexSpeedBestKmh": 134,
+      "minApexSpeedWorstKmh": 133.7,
+      "apexSpeedDeltaKmh": -0.3,
+      "throttleReapplyBestM": 3754,
+      "throttleReapplyWorstM": 3754,
+      "throttleReapplyDeltaM": 0,
+      "steeringVarianceBest": 0.03,
+      "steeringVarianceWorst": 0.03,
+      "tyreStateWorstC": {
+        "fl": 114.7,
+        "fr": 110.1,
+        "rl": 104,
+        "rr": 101.2
+      },
+      "confidence": "high"
+    }
+  ]
+}

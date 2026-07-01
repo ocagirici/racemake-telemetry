@@ -1,0 +1,134 @@
+{
+  "lapTimeMedianSeconds": 73.69,
+  "lapTimeMadSeconds": 0.201,
+  "cleanLapIndices": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "segments": [
+    {
+      "index": 0,
+      "kind": "out-lap",
+      "lapField": 0,
+      "frameCount": 962,
+      "startPos": 0.4,
+      "endPos": 1,
+      "startTs": 48,
+      "endTs": 53706,
+      "isComplete": false,
+      "tests": {
+        "fullCoverage": false,
+        "continuity": true,
+        "racingPace": true
+      },
+      "lapTimeSeconds": null,
+      "suspect": false,
+      "crossesGap": false,
+      "notes": []
+    },
+    {
+      "index": 1,
+      "kind": "racing-lap",
+      "lapField": 1,
+      "frameCount": 1272,
+      "startPos": 0,
+      "endPos": 1,
+      "startTs": 53774,
+      "endTs": 127500,
+      "isComplete": true,
+      "tests": {
+        "fullCoverage": true,
+        "continuity": true,
+        "racingPace": true
+      },
+      "lapTimeSeconds": 73.789,
+      "suspect": false,
+      "crossesGap": true,
+      "notes": [
+        "recording gap falls within this segment"
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "racing-lap",
+      "lapField": 2,
+      "frameCount": 1320,
+      "startPos": 0,
+      "endPos": 1,
+      "startTs": 127563,
+      "endTs": 201022,
+      "isComplete": true,
+      "tests": {
+        "fullCoverage": true,
+        "continuity": true,
+        "racingPace": true
+      },
+      "lapTimeSeconds": 73.518,
+      "suspect": false,
+      "crossesGap": false,
+      "notes": []
+    },
+    {
+      "index": 3,
+      "kind": "racing-lap",
+      "lapField": 3,
+      "frameCount": 1317,
+      "startPos": 0,
+      "endPos": 0.999,
+      "startTs": 201081,
+      "endTs": 275059,
+      "isComplete": true,
+      "tests": {
+        "fullCoverage": true,
+        "continuity": true,
+        "racingPace": true
+      },
+      "lapTimeSeconds": 74.069,
+      "suspect": false,
+      "crossesGap": false,
+      "notes": []
+    },
+    {
+      "index": 4,
+      "kind": "racing-lap",
+      "lapField": 4,
+      "frameCount": 1301,
+      "startPos": 0,
+      "endPos": 1,
+      "startTs": 275150,
+      "endTs": 348687,
+      "isComplete": true,
+      "tests": {
+        "fullCoverage": true,
+        "continuity": true,
+        "racingPace": true
+      },
+      "lapTimeSeconds": 73.59,
+      "suspect": false,
+      "crossesGap": false,
+      "notes": []
+    },
+    {
+      "index": 5,
+      "kind": "in-lap",
+      "lapField": 5,
+      "frameCount": 1023,
+      "startPos": 0,
+      "endPos": 0.42,
+      "startTs": 348740,
+      "endTs": 409165,
+      "isComplete": false,
+      "tests": {
+        "fullCoverage": false,
+        "continuity": true,
+        "racingPace": false
+      },
+      "lapTimeSeconds": null,
+      "suspect": false,
+      "crossesGap": false,
+      "notes": []
+    }
+  ]
+}

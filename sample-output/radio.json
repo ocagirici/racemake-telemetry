@@ -1,0 +1,23 @@
+{
+  "call": "Lap 3: 5.5 tenths off your best, and 4.4 of that is right at T2, around 860 metres in. You're 37 k-p-h slower at the apex there — 177 against 214 on your best lap. Clean up T2 and the lap comes back to you.",
+  "source": "template",
+  "findings": {
+    "worstLapField": 3,
+    "bestLapField": 2,
+    "totalLossTenths": 5.5,
+    "focus": {
+      "id": "T2",
+      "ordinal": 2,
+      "apexM": 860,
+      "lossTenths": 4.4,
+      "apexSpeedWorst": 177,
+      "apexSpeedBest": 214,
+      "apexSpeedDeltaKmh": 37,
+      "brakePointWorstM": 725,
+      "brakePointDeltaM": null,
+      "throttleReapplyDeltaM": null,
+      "confidence": "high"
+    }
+  },
+  "grounding": null
+}

@@ -1,0 +1,103 @@
+{
+  "trackLengthM": 4192,
+  "perLapAgreement": 1,
+  "perLapCornerCounts": [
+    7,
+    7,
+    7,
+    7
+  ],
+  "corners": [
+    {
+      "id": "T1",
+      "entryPos": 0.043,
+      "apexPos": 0.076,
+      "exitPos": 0.109,
+      "entryM": 178,
+      "apexM": 317,
+      "exitM": 455,
+      "lengthM": 277,
+      "apexSteeringDeg": 95.2,
+      "peakLateralProxy": 129436.5,
+      "minMedianSpeedKmh": 118
+    },
+    {
+      "id": "T2",
+      "entryPos": 0.18,
+      "apexPos": 0.206,
+      "exitPos": 0.231,
+      "entryM": 753,
+      "apexM": 862,
+      "exitM": 966,
+      "lengthM": 214,
+      "apexSteeringDeg": 34.3,
+      "peakLateralProxy": 121176.6,
+      "minMedianSpeedKmh": 212.8
+    },
+    {
+      "id": "T3",
+      "entryPos": 0.289,
+      "apexPos": 0.331,
+      "exitPos": 0.373,
+      "entryM": 1209,
+      "apexM": 1386,
+      "exitM": 1562,
+      "lengthM": 352,
+      "apexSteeringDeg": 118.1,
+      "peakLateralProxy": 122191.2,
+      "minMedianSpeedKmh": 83.9
+    },
+    {
+      "id": "T4",
+      "entryPos": 0.433,
+      "apexPos": 0.461,
+      "exitPos": 0.489,
+      "entryM": 1813,
+      "apexM": 1931,
+      "exitM": 2048,
+      "lengthM": 235,
+      "apexSteeringDeg": 61.9,
+      "peakLateralProxy": 115856.2,
+      "minMedianSpeedKmh": 149.8
+    },
+    {
+      "id": "T5",
+      "entryPos": 0.577,
+      "apexPos": 0.6,
+      "exitPos": 0.625,
+      "entryM": 2417,
+      "apexM": 2513,
+      "exitM": 2618,
+      "lengthM": 201,
+      "apexSteeringDeg": 39.9,
+      "peakLateralProxy": 110554.8,
+      "minMedianSpeedKmh": 187.6
+    },
+    {
+      "id": "T6",
+      "entryPos": 0.707,
+      "apexPos": 0.74,
+      "exitPos": 0.775,
+      "entryM": 2962,
+      "apexM": 3100,
+      "exitM": 3247,
+      "lengthM": 285,
+      "apexSteeringDeg": 88,
+      "peakLateralProxy": 107582.8,
+      "minMedianSpeedKmh": 107.9
+    },
+    {
+      "id": "T7",
+      "entryPos": 0.846,
+      "apexPos": 0.875,
+      "exitPos": 0.906,
+      "entryM": 3545,
+      "apexM": 3666,
+      "exitM": 3796,
+      "lengthM": 252,
+      "apexSteeringDeg": 66.2,
+      "peakLateralProxy": 102811.4,
+      "minMedianSpeedKmh": 133.9
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "racemake-telemetry",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "laptable": "bun run scripts/laptable.ts",
+    "cornertable": "bun run scripts/cornertable.ts",
+    "sample-output": "bun run scripts/write-sample-output.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.109.1",
+    "hono": "^4.12.27"
+  }
+}
